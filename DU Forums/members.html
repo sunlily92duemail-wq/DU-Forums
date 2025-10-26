@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members - DU Forums</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .members-container { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; }
+    .members-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; }
+    .muted { color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Members</h1>
+      <div class="auth-buttons" id="auth-buttons">
+        <button id="show-login">Login</button>
+        <button id="show-register">Register</button>
+        <div id="user-info" style="display: none">
+          Welcome, <span id="username-display"></span>!
+          <button id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb">
+    <div style="text-align:center;width:100%;">
+      <a href="index.html">Forum Home</a> &gt; Members
+    </div>
+  </nav>
+
+  <main class="members-container">
+    <div class="members-header">
+      <h2>All Members</h2>
+      <a href="index.html">← Back to Forum</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Joined</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="members-body">
+        <tr><td colspan="3">Loading members...</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p class="muted">© 2025 DU Forums</p>
+  </footer>
+
+  <script>
+    window.BACKEND_URL = 'http://localhost:4000';
+  </script>
+  <script src="../code.jquery.com/jquery03.6.0.min.js"></script>
+  <script src="src/auth.js"></script>
+  <script src="scripts/messages.js"></script>
+  <script src="scripts/notifications.js"></script>
+  <script src="scripts/auth-ui.js"></script>
+
+  <script>
+    function formatDate(date) {
+      return new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    async function loadMembers() {
+      const res = await fetch(`${window.BACKEND_URL}/api/users`);
+      if (!res.ok) {
+        const err = await res.json().catch(()=>({}));
+        throw new Error(err.error || 'Failed to load members');
+      }
+      const data = await res.json();
+      const body = document.getElementById('members-body');
+      body.innerHTML = '';
+      if (!data.users || data.users.length === 0) {
+        body.innerHTML = '<tr><td colspan="3">No members yet.</td></tr>';
+        return;
+      }
+      data.users.forEach(u => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${u.username}</td>
+          <td>${formatDate(u.createdAt)}</td>
+          <td><a href="profile.html?id=${u._id}">View Profile</a></td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    (function init() {
+      // Initialize auth controls
+      function runInitAuthUI(){ if (typeof initializeAuthUI === 'function') initializeAuthUI(); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runInitAuthUI); else runInitAuthUI();
+      // Load members
+      loadMembers().catch(e => console.error(e));
+    })();
+  </script>
+</body>
+</html>

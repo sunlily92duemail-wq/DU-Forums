@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome - DU Forums</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Welcome to the Depression Understood Community</h1>
+      <div class="auth-buttons" id="auth-buttons">
+        <button id="show-login">Login</button>
+        <button id="show-register">Register</button>
+        <div id="user-info" style="display: none">
+          Welcome, <span id="username-display"></span>!
+          <button id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="forum-topics" style="text-align:center; max-width: 900px;">
+      <h2 style="margin-bottom: 10px;">You are not alone</h2>
+      <p style="margin: 0 auto 16px; max-width: 720px;">
+        Join supportive discussions, share your story, and connect with others who understand.
+        Our forums are community-led, compassionate, and moderated to keep things safe.
+      </p>
+      <div style="margin: 20px 0 28px;">
+        <a href="index.html">
+          <button style="font-size: 1.05rem; padding: 12px 22px;">Enter the Forums</button>
+        </a>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr; gap: 12px; text-align:left;">
+        <div class="category" style="margin:0;">
+          <h3>Respectful and Supportive</h3>
+          <p style="margin-top:6px;">Our guidelines and caring members help make this a safe space for everyone.</p>
+        </div>
+        <div class="category" style="margin:0;">
+          <h3>Share, Read, and Learn</h3>
+          <p style="margin-top:6px;">Explore stories, coping strategies, and resources from the community.</p>
+        </div>
+        <div class="category" style="margin:0;">
+          <h3>Start at Your Pace</h3>
+          <p style="margin-top:6px;">Browse quietly or jump into a conversation—whatever feels right for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="forum-topics" style="max-width: 960px;">
+      <h2>Rules and Etiquette</h2>
+      <p style="margin-top:8px">We keep this space welcoming and safe by following a few simple rules:</p>
+      <ul style="margin-left: 18px; margin-top: 8px; line-height:1.7;">
+        <li>Be kind and assume good intent. Disagree with ideas, not people.</li>
+        <li>Avoid profanity, explicit content, harassment, or hate speech.</li>
+        <li>No encouragement or glorification of self‑harm or suicide.</li>
+        <li>Use one account only; ban evasion and spam are not allowed.</li>
+        <li>Do not post ads or promotions (including links to other forums/rooms).</li>
+      </ul>
+      <p style="margin-top: 10px;">
+        Need urgent help? Please visit our
+        <a href="https://bh.depression-understood.org/xyz/DU15/crisishelp.html" target="_blank" rel="noopener">Crisis Helplines</a> page.
+      </p>
+      <div style="text-align:center; margin-top: 16px;">
+        <a href="index.html"><button>Enter Forums</button></a>
+      </div>
+    </section>
+
+    <section class="forum-topics" style="max-width: 960px;">
+      <h2>Getting Started</h2>
+      <p style="margin-top:8px">Here’s how to join the conversation:</p>
+      <ol style="margin-left: 18px; margin-top: 8px; line-height:1.7;">
+        <li>Create an account or log in using the buttons at the top of the page.</li>
+        <li>Browse a category that fits your topic and open a thread.</li>
+        <li>Post a reply or start a new topic when you’re ready.</li>
+      </ol>
+      <p style="margin-top: 10px;">
+        New to forums? Our
+        <a href="faq.html">FAQs</a>
+        explain how posting works, how moderation keeps things safe, and where to find help.
+      </p>
+      <div style="display:flex; gap:12px; justify-content:center; margin-top: 16px; flex-wrap:wrap;">
+        <a href="index.html"><button>Enter Forums</button></a>
+        <a href="faq.html"><button style="background:#3a64b0;">Read FAQs</button></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modals (same structure as index.html for consistency) -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="login-username" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="login-password" required minlength="8">
+        </div>
+        <button type="submit">Login</button>
+        <p class="error" id="login-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="register-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Register</h2>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" name="register-username" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="register-password" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label for="register-password-confirm">Confirm Password</label>
+          <input type="password" id="register-password-confirm" name="register-password-confirm" required minlength="8">
+        </div>
+        <button type="submit">Register</button>
+        <p class="error" id="register-error"></p>
+        <p class="password-requirements">
+          Password must be at least 8 characters long and contain:<br>
+          - At least one number<br>
+          - At least one letter<br>
+          - At least one special character
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 DU Forums</p>
+  </footer>
+
+  <!-- Minimal scripts needed for auth UI -->
+  <script src="src/auth.js"></script>
+  <script src="scripts/messages.js"></script>
+  <script src="scripts/notifications.js"></script>
+  <script src="scripts/auth-ui.js"></script>
+  <script>
+    // Initialize auth UI safely once DOM is ready
+    (function() {
+      function runInitAuthUI() {
+        if (typeof initializeAuthUI === 'function') {
+          initializeAuthUI();
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runInitAuthUI);
+      } else {
+        runInitAuthUI();
+      }
+    })();
+  </script>
+</body>
+</html>

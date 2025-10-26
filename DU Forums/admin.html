@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - DU Forums</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-container { max-width: 1100px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { background: #f8fbff; border: 1px solid #e4efff; border-radius: 8px; padding: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; }
+    .actions button { padding: 6px 10px; }
+    .error { color: #b91c1c; margin-top: 8px; }
+    .success { color: #14532d; margin-top: 8px; }
+    .muted { color: #6b7280; font-size: 12px; }
+    textarea { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>Admin Panel</h1>
+      <a href="index.html">← Back to Forum</a>
+    </div>
+    <p>Frontend-only admin control panel. Only admins or moderators can access.</p>
+    <div id="status" class="error" style="display:none"></div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Quick Actions</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px;">
+          <button id="export-btn">Export Data</button>
+          <button id="import-btn">Import Data</button>
+          <button id="seed-btn">Seed Demo Posts</button>
+          <button id="clear-btn" style="background:#e53935">Clear Forum Data</button>
+        </div>
+        <label for="json-area" style="display:block; font-weight:600; margin-bottom:6px;">Data (JSON)</label>
+        <textarea id="json-area" rows="12"></textarea>
+        <p class="muted">Includes posts and read/unread flags. Export to backup; paste JSON and Import to restore.</p>
+      </section>
+
+      <section class="card">
+        <h2>Your Account</h2>
+        <p><strong>Username:</strong> <span id="me-username">-</span></p>
+        <p><strong>Role:</strong>
+          <select id="me-role">
+            <option value="user">user</option>
+            <option value="moderator">moderator</option>
+            <option value="mod">mod</option>
+            <option value="admin">admin</option>
+          </select>
+          <button id="save-role">Save Role</button>
+        </p>
+        <p class="muted">Role is stored locally and only gates client-side UI.</p>
+        <div style="margin-top:12px;">
+          <h3>Stats</h3>
+          <ul>
+            <li>Total posts: <span id="stat-posts">0</span></li>
+            <li>Unread forums (flags): <span id="stat-unread">0</span></li>
+            <li>LocalStorage usage: <span id="stat-storage">-</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" style="grid-column: 1 / -1;">
+        <h2>Posts Management</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Subcategory</th>
+              <th>Author</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="posts-body">
+            <tr><td colspan="5">Loading posts...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- Core libs and modules required for this page -->
+  <script src="src/auth.js"></script>
+  <script src="scripts/messages.js"></script>
+  <script src="scripts/notifications.js"></script>
+  <script src="scripts/post-management.js"></script>
+  <script>
+    function showStatus(msg, isError=false) {
+      const s = document.getElementById('status');
+      s.textContent = msg;
+      s.className = isError ? 'error' : 'success';
+      s.style.display = 'block';
+      setTimeout(()=>{ s.style.display='none'; }, 3000);
+    }
+
+    function ensurePrivileged() {
+      const me = (function(){ try { return JSON.parse(localStorage.getItem('du_user')||'null'); } catch { return null; } })();
+      if (!me) { showStatus('You must be logged in.', true); throw new Error('not logged in'); }
+      const role = (me.role||'user').toLowerCase();
+      if (!(role === 'admin' || role === 'mod' || role === 'moderator')) {
+        showStatus('Admins or moderators only.', true);
+        throw new Error('forbidden');
+      }
+      return me;
+    }
+
+    function refreshStats() {
+      const posts = (typeof getAllPosts==='function') ? getAllPosts() : JSON.parse(localStorage.getItem('du_posts')||'[]');
+      document.getElementById('stat-posts').textContent = posts.length;
+      const unread = Object.keys(localStorage).filter(k=>k.startsWith('du_read_') && localStorage.getItem(k)!=='1').length;
+      document.getElementById('stat-unread').textContent = unread;
+      try {
+        const bytes = unescape(encodeURIComponent(JSON.stringify(localStorage))).length;
+        const kb = (bytes/1024).toFixed(1);
+        document.getElementById('stat-storage').textContent = `${kb} KB`;
+      } catch { document.getElementById('stat-storage').textContent = '-'; }
+    }
+
+    function renderPosts() {
+      const body = document.getElementById('posts-body');
+      const posts = (typeof getAllPosts==='function') ? getAllPosts() : JSON.parse(localStorage.getItem('du_posts')||'[]');
+      if (!posts.length) { body.innerHTML = '<tr><td colspan="5">No posts</td></tr>'; return; }
+      body.innerHTML = '';
+      posts.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${p.title || '(no title)'}</td>
+          <td>${p.subcategory || '-'}</td>
+          <td>${p.author || '-'}</td>
+          <td>${(typeof formatDate==='function') ? formatDate(p.createdAt) : (p.createdAt||'')}</td>
+          <td class="actions"><button data-del="${p.id}">Delete</button></td>
+        `;
+        body.appendChild(tr);
+      });
+      body.querySelectorAll('button[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del');
+          if (!confirm('Delete this post?')) return;
+          if (typeof deletePost==='function') deletePost(id);
+          renderPosts();
+          refreshStats();
+          showStatus('Post deleted');
+        });
+      });
+    }
+
+    function bindQuickActions() {
+      const area = document.getElementById('json-area');
+      document.getElementById('export-btn').addEventListener('click', () => {
+        try {
+          const exportObj = {
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            posts: (typeof getAllPosts==='function') ? getAllPosts() : JSON.parse(localStorage.getItem('du_posts')||'[]'),
+            readFlags: Object.keys(localStorage).filter(k => k.startsWith('du_read_')).reduce((acc,k)=>{acc[k]=localStorage.getItem(k);return acc;}, {})
+          };
+          area.value = JSON.stringify(exportObj, null, 2);
+          showStatus('Exported to JSON area');
+        } catch (e) { showStatus('Export failed: '+e.message, true); }
+      });
+      document.getElementById('import-btn').addEventListener('click', () => {
+        try {
+          const obj = JSON.parse(area.value || '{}');
+          if (obj && Array.isArray(obj.posts)) {
+            if (typeof saveAllPosts==='function') saveAllPosts(obj.posts); else localStorage.setItem('du_posts', JSON.stringify(obj.posts));
+          }
+          if (obj && obj.readFlags) {
+            Object.keys(localStorage).forEach(k=>{ if (k.startsWith('du_read_')) localStorage.removeItem(k); });
+            Object.entries(obj.readFlags).forEach(([k,v])=> localStorage.setItem(k, v));
+          }
+          renderPosts();
+          refreshStats();
+          showStatus('Imported data');
+        } catch (e) { showStatus('Import failed: '+e.message, true); }
+      });
+      document.getElementById('seed-btn').addEventListener('click', () => {
+        try { if (typeof initializeTestPosts==='function') initializeTestPosts(); renderPosts(); refreshStats(); showStatus('Seeded demo posts'); }
+        catch (e) { showStatus('Seed failed: '+e.message, true); }
+      });
+      document.getElementById('clear-btn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem('du_posts');
+          Object.keys(localStorage).forEach(k=>{ if (k.startsWith('du_read_')) localStorage.removeItem(k); });
+          renderPosts();
+          refreshStats();
+          showStatus('Cleared posts and read flags');
+        } catch (e) { showStatus('Clear failed: '+e.message, true); }
+      });
+    }
+
+    function bindAccount(me) {
+      document.getElementById('me-username').textContent = me.username || '(unknown)';
+      const select = document.getElementById('me-role');
+      select.value = (me.role||'user');
+      document.getElementById('save-role').addEventListener('click', () => {
+        const newRole = select.value;
+        me.role = newRole;
+        localStorage.setItem('du_user', JSON.stringify(me));
+        showStatus('Role updated locally');
+      });
+    }
+
+    (function init(){
+      try {
+        const me = ensurePrivileged();
+        bindAccount(me);
+        bindQuickActions();
+        renderPosts();
+        refreshStats();
+      } catch(e) {
+        console.error(e);
+      }
+    })();
+  </script>
+</body>
+</html>

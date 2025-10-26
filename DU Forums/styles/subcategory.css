@@ -1,0 +1,368 @@
+/* Subcategory page specific styles */
+
+/* Breadcrumb navigation */
+.breadcrumb {
+    padding: 10px 20px;
+    background: #34a7f3;
+    border-bottom: 1px solid #000000;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: #0306c4;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+/* Subcategory header */
+.subcategory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #0a192f;
+    border-bottom: 2px solid #3b82f6;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#subcategory-search-input {
+    min-width: 260px;
+    width: 320px;
+    max-width: 100%;
+}
+
+.new-post-button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.new-post-button:hover {
+    background: #45a049;
+}
+
+
+.back-button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 0.8rem;
+    max-width: 220px;
+    margin-left: 0;
+    margin-right: auto;
+    display: block;
+}
+
+.back-button:hover {
+    background: #357abd;
+}
+
+/* Posts list */
+.posts-list {
+    padding: 20px;
+    background: #112240;
+}
+
+.post {
+    background: #1e3a8a;
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #e0f2fe;
+}
+
+.post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 64, 128, 0.1);
+}
+
+.post-header {
+    margin-bottom: 12px;
+}
+
+.post-title {
+    color: #93c5fd;
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+}
+
+.post-meta {
+    color: #93c5fd;
+    font-size: 0.9rem;
+}
+
+.post-preview {
+    color: #e0f2fe;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #93c5fd;
+    font-size: 0.9rem;
+    border-top: 1px solid #3b82f6;
+    padding-top: 12px;
+}
+
+/* Error message */
+.error-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: #93c5fd;
+}
+
+.error-message p {
+    margin-bottom: 20px;
+}
+
+/* No posts message */
+.no-posts {
+    text-align: center;
+    color: #93c5fd;
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+/* New Post Form Styles */
+#new-post-modal .modal-content {
+    max-width: 600px;
+    background: #112240;
+    color: #e0f2fe;
+}
+
+#new-post-form .form-group {
+    margin-bottom: 20px;
+}
+
+#new-post-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #93c5fd;
+    font-weight: bold;
+}
+
+#new-post-form input[type="text"],
+#new-post-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #3b82f6;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #1e3a8a;
+    color: #e0f2fe;
+}
+
+#new-post-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#new-post-form input:focus,
+#new-post-form textarea:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+/* Ensure invalid form controls are visible and focusable */
+#new-post-form input:invalid,
+#new-post-form textarea:invalid {
+    border-color: #e74c3c;
+    /* Do NOT use display:none or visibility:hidden on invalid controls */
+}
+
+#new-post-form input:invalid:focus,
+#new-post-form textarea:invalid:focus {
+    border-color: #e74c3c;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+/* Visual indicator for required fields */
+#new-post-form input:required,
+#new-post-form textarea:required {
+    border-left: 3px solid #4a90e2;
+}
+
+#new-post-form input:required:invalid,
+#new-post-form textarea:required:invalid {
+    border-left: 3px solid #e74c3c;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.submit-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submit-btn:hover {
+    background: #45a049;
+}
+
+.cancel-btn {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn:hover {
+    background: #d32f2f;
+}
+
+/* Post Detail Styles */
+.post-detail {
+    max-width: 800px;
+    background: #112240;
+    color: #e0f2fe;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.post-meta {
+    color: #93c5fd;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.post-content {
+    line-height: 1.6;
+    color: #e0f2fe;
+    margin-bottom: 30px;
+    white-space: pre-wrap;
+}
+
+.post-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    border-top: 1px solid #3b82f6;
+    padding-top: 20px;
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.action-btn.edit {
+    background: #4a90e2;
+    color: white;
+}
+
+.action-btn.edit:hover {
+    background: #357abd;
+}
+
+.action-btn.delete {
+    background: #f44336;
+    color: white;
+}
+
+.action-btn.delete:hover {
+    background: #d32f2f;
+}
+
+.action-btn.report {
+    background: #ff9800;
+    color: white;
+}
+
+.action-btn.report:hover {
+    background: #f57c00;
+}
+
+/* Make posts clickable */
+.post {
+    cursor: pointer;
+}
+
+.post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 64, 128, 0.1);
+}
+
+/* Report Form Styles */
+#report-reason {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #3b82f6;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    background: #1e3a8a;
+    color: #e0f2fe;
+}
+
+#report-details {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #3b82f6;
+    border-radius: 4px;
+    font-size: 14px;
+    resize: vertical;
+    background: #1e3a8a;
+    color: #e0f2fe;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .subcategory-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .post-footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}

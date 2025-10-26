@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Post Submission Flow</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .test-section { border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 8px 16px; margin: 5px; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+        .log { max-height: 300px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>Post Submission Flow Test</h1>
+    
+    <div class="test-section info">
+        <h2>Setup</h2>
+        <p>Backend URL: <strong id="backend-url">http://localhost:4000</strong></p>
+        <p>Auth Token: <code id="token-display">Not set</code></p>
+        <p>Current User: <span id="user-display">Not logged in</span></p>
+    </div>
+
+    <div class="test-section">
+        <h2>1. Test Authentication</h2>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="checkAuthStatus()">Check Auth Status</button>
+        <div id="auth-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Post Creation</h2>
+        <input type="text" id="test-title" placeholder="Post Title" value="Test Post Title">
+        <br><br>
+        <textarea id="test-content" rows="4" style="width: 100%;" placeholder="Post content">This is a test post content with more than 20 characters to meet the minimum requirement.</textarea>
+        <br><br>
+        <input type="text" id="test-subcategory" placeholder="Subcategory ID" value="introductions">
+        <br><br>
+        <button onclick="testCreatePost()">Create Test Post</button>
+        <div id="create-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Get Posts</h2>
+        <button onclick="testGetPosts()">Get All Posts</button>
+        <button onclick="testGetSubcategoryPosts()">Get Subcategory Posts</button>
+        <div id="posts-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Console Log</h2>
+        <button onclick="clearLog()">Clear Log</button>
+        <pre id="console-log" class="log"></pre>
+    </div>
+
+    <script>
+        window.BACKEND_URL = 'http://localhost:4000';
+        const logEl = document.getElementById('console-log');
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            logEl.textContent += entry;
+            logEl.scrollTop = logEl.scrollHeight;
+            console.log(entry);
+        }
+
+        function clearLog() {
+            logEl.textContent = '';
+        }
+
+        function updateDisplay() {
+            const token = localStorage.getItem('du_token');
+            const user = localStorage.getItem('du_user');
+            
+            document.getElementById('token-display').textContent = token ? token.substring(0, 20) + '...' : 'Not set';
+            
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    document.getElementById('user-display').textContent = userData.username || 'Unknown';
+                } catch (e) {
+                    document.getElementById('user-display').textContent = user;
+                }
+            } else {
+                document.getElementById('user-display').textContent = 'Not logged in';
+            }
+        }
+
+        async function testLogin() {
+            log('Testing login with test credentials...');
+            const resultDiv = document.getElementById('auth-result');
+            
+            try {
+                const response = await fetch(`${window.BACKEND_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: 'testuser', password: 'Test@1234' })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem('du_token', data.token);
+                    localStorage.setItem('du_user', JSON.stringify(data.user));
+                    log('Login successful!', 'success');
+                    resultDiv.innerHTML = `<div class="success"><strong>Success!</strong><br>Token: ${data.token.substring(0, 30)}...<br>User: ${data.user.username}</div>`;
+                    updateDisplay();
+                } else {
+                    log(`Login failed: ${data.error}`, 'error');
+                    resultDiv.innerHTML = `<div class="error"><strong>Failed:</strong> ${data.error}</div>`;
+                }
+            } catch (err) {
+                log(`Login error: ${err.message}`, 'error');
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${err.message}</div>`;
+            }
+        }
+
+        function checkAuthStatus() {
+            log('Checking authentication status...');
+            const resultDiv = document.getElementById('auth-result');
+            
+            const token = localStorage.getItem('du_token');
+            const user = localStorage.getItem('du_user');
+            
+            if (token && user) {
+                log('User is authenticated', 'success');
+                resultDiv.innerHTML = `<div class="success"><strong>Authenticated</strong><br>User: ${JSON.parse(user).username}</div>`;
+            } else {
+                log('User is not authenticated', 'error');
+                resultDiv.innerHTML = `<div class="error"><strong>Not Authenticated</strong><br>Please login first</div>`;
+            }
+            
+            updateDisplay();
+        }
+
+        async function testCreatePost() {
+            log('Testing post creation...');
+            const resultDiv = document.getElementById('create-result');
+            
+            const token = localStorage.getItem('du_token');
+            if (!token) {
+                log('No auth token - please login first', 'error');
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> Please login first</div>`;
+                return;
+            }
+
+            const title = document.getElementById('test-title').value;
+            const content = document.getElementById('test-content').value;
+            const subcategory = document.getElementById('test-subcategory').value;
+
+            log(`Creating post: title="${title}", subcategory="${subcategory}"`);
+
+            try {
+                const response = await fetch(`${window.BACKEND_URL}/api/posts`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ title, content, subcategory })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log('Post created successfully!', 'success');
+                    resultDiv.innerHTML = `<div class="success"><strong>Success!</strong><br>Post ID: ${data.post._id}<br>Title: ${data.post.title}</div>`;
+                } else {
+                    log(`Post creation failed: ${data.error}`, 'error');
+                    resultDiv.innerHTML = `<div class="error"><strong>Failed:</strong> ${data.error}</div>`;
+                }
+            } catch (err) {
+                log(`Post creation error: ${err.message}`, 'error');
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${err.message}</div>`;
+            }
+        }
+
+        async function testGetPosts() {
+            log('Fetching all posts...');
+            const resultDiv = document.getElementById('posts-result');
+            
+            try {
+                const response = await fetch(`${window.BACKEND_URL}/api/posts`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log(`Found ${data.posts.length} posts`, 'success');
+                    resultDiv.innerHTML = `<div class="success"><strong>Posts:</strong> ${data.posts.length}<pre>${JSON.stringify(data.posts, null, 2)}</pre></div>`;
+                } else {
+                    log(`Failed to get posts: ${data.error}`, 'error');
+                    resultDiv.innerHTML = `<div class="error"><strong>Failed:</strong> ${data.error}</div>`;
+                }
+            } catch (err) {
+                log(`Error fetching posts: ${err.message}`, 'error');
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${err.message}</div>`;
+            }
+        }
+
+        async function testGetSubcategoryPosts() {
+            const subcategory = document.getElementById('test-subcategory').value;
+            log(`Fetching posts for subcategory: ${subcategory}...`);
+            const resultDiv = document.getElementById('posts-result');
+            
+            try {
+                const response = await fetch(`${window.BACKEND_URL}/api/posts`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const filtered = data.posts.filter(p => p.subcategory === subcategory);
+                    log(`Found ${filtered.length} posts in subcategory "${subcategory}"`, 'success');
+                    resultDiv.innerHTML = `<div class="success"><strong>Posts in "${subcategory}":</strong> ${filtered.length}<pre>${JSON.stringify(filtered, null, 2)}</pre></div>`;
+                } else {
+                    log(`Failed to get posts: ${data.error}`, 'error');
+                    resultDiv.innerHTML = `<div class="error"><strong>Failed:</strong> ${data.error}</div>`;
+                }
+            } catch (err) {
+                log(`Error fetching posts: ${err.message}`, 'error');
+                resultDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${err.message}</div>`;
+            }
+        }
+
+        // Initialize display
+        updateDisplay();
+        log('Test page loaded. Backend: ' + window.BACKEND_URL);
+    </script>
+</body>
+</html>

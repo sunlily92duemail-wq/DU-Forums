@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DU Forums</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script src="src/auth.js"></script>
+  <script src="scripts/messages.js"></script>
+  <script src="scripts/auth-ui.js"></script>
+  <header>
+    <div class="header-content" style="position:relative;">
+      <div id="header-right-bar" style="position:absolute;top:16px;right:24px;z-index:1000;display:flex;gap:12px;align-items:center;"></div>
+      <h1>Welcome to the Depression Understood Forum</h1>
+      <div class="auth-buttons" id="auth-buttons">
+        <button id="show-login">Login</button>
+        <button id="show-register">Register</button>
+        <div id="user-info" style="display: none">
+          Welcome, <span id="username-display"></span>!
+          <button id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Modals -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="login-username" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="login-password" required minlength="8">
+        </div>
+        <button type="submit">Login</button>
+        <p class="error" id="login-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="register-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Register</h2>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" name="register-username" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="register-password" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label for="register-password-confirm">Confirm Password</label>
+          <input type="password" id="register-password-confirm" name="register-password-confirm" required minlength="8">
+        </div>
+        <button type="submit">Register</button>
+        <p class="error" id="register-error"></p>
+        <p class="password-requirements">
+          Password must be at least 8 characters long and contain:<br>
+          - At least one number<br>
+          - At least one letter<br>
+          - At least one special character
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🧱 Main categories section -->
+  <main>
+    <section id="categories" class="forum-topics">
+      <h2>Forum Discussions</h2>
+<section class="forum-topics">
+
+  <!-- Introductions -->
+  <div class="category">
+    <h2>Introductions</h2>
+    <ul>
+      <li><button class="subcategory" data-category="overview">Depression Forums - An Overview</button></li>
+      <li><button class="subcategory" data-category="introductions">New Member Introductions</button></li>
+      <li><button class="subcategory" data-category="profiles">Profiles</button></li>
+    </ul>
+  </div>
+
+  <!-- Depression, Anxiety And Bipolar Disorder -->
+  <div class="category">
+    <h2>Depression, Anxiety And Bipolar Disorder</h2>
+    <ul>
+      <li><button class="subcategory" data-category="story">Your Story</button></li>
+      <li><button class="subcategory" data-category="living">Living with Depression And Other Related Health Concerns</button></li>
+      <li><button class="subcategory" data-category="expressions">Expressions</button></li>
+      <li><button class="subcategory" data-category="family">Family And Friends Of People Living With Depression</button></li>
+      <li><button class="subcategory" data-category="thoughts">Other Thoughts, Feelings And Messages</button></li>
+    </ul>
+  </div>
+
+  <!-- Other Mental Health Related Issues -->
+  <div class="category">
+    <h2>Other Mental Health Related Issues</h2>
+    <ul>
+      <li><button class="subcategory" data-category="phobias">Phobias</button></li>
+    </ul>
+  </div>
+
+  <!-- Information, Medications And Mental Health News -->
+  <div class="category">
+    <h2>Information, Medications And Mental Health News</h2>
+    <ul>
+      <li><button class="subcategory" data-category="articles">Articles And Essays</button></li>
+      <li><button class="subcategory" data-category="medications">Medications: Experiences And Advice</button></li>
+      <li><button class="subcategory" data-category="news">Mental Health News</button></li>
+    </ul>
+  </div>
+
+  <!-- Depression Chat Rooms (admin/mod only) -->
+  <div class="category" id="chat-rooms-category" style="display:none;">
+    <h2>Depression Chat Rooms</h2>
+    <ul>
+      <li><button class="subcategory" data-category="chat-overview">Overview and Etiquette Guide</button></li>
+      <li><button class="subcategory" data-category="chat-docs">Documentation, Future Insights and Considerations for Depression Understood</button></li>
+      <li><button class="subcategory" data-category="chat-ops">Ops' Discussion</button></li>
+      <li><button class="subcategory" data-category="chat-ra-reports">RA Reports</button></li>
+    </ul>
+  </div>
+
+  <!-- Arts, Music, Crafts And Hobbies -->
+  <div class="category">
+    <h2>Arts, Music, Crafts And Hobbies</h2>
+    <ul>
+      <li><button class="subcategory" data-category="artwork">Art Work</button></li>
+      <li><button class="subcategory" data-category="music">Music</button></li>
+      <li><button class="subcategory" data-category="gallery">Picture Gallery</button></li>
+      <li><button class="subcategory" data-category="other">Other/Miscellaneous Interests</button></li>
+    </ul>
+  </div>
+
+  <!-- Pastimes And Comforts -->
+  <div class="category">
+    <h2>Pastimes And Comforts</h2>
+    <ul>
+      <li><button class="subcategory" data-category="warmsoul">Warmsoul's Corner</button></li>
+      <li><button class="subcategory" data-category="pets">Pets</button></li>
+      <li><button class="subcategory" data-category="games">Games Forum</button></li>
+    </ul>
+  </div>
+
+  <!-- Feedback -->
+  <div class="category">
+    <h2>Feedback and Suggestions</h2>
+    <ul>
+      <li><button class="subcategory" data-category="feedback">Feedback and Suggestions</button></li>
+    </ul>
+  </div>
+
+  <!-- Who is Online Section -->
+  <div class="category">
+    <h2>WHO IS ONLINE</h2>
+    <div style="padding: 15px; font-size: 0.9rem; line-height: 1.8;">
+      <p>In total there are <strong id="online-total">0</strong> users online :: <strong id="online-registered">0</strong> registered, <strong id="online-hidden">0</strong> hidden and <strong id="online-guests">0</strong> guests (based on users active over the past 120 minutes)</p>
+      <p>Most users ever online was <strong id="online-record">0</strong> on <strong id="online-record-date">N/A</strong></p>
+      <p>Registered users: <span id="online-users" style="font-style: italic;">None</span></p>
+      <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;"><em>Legend: Administrators, Global moderators</em></p>
+    </div>
+  </div>
+
+  <!-- Statistics Section -->
+  <div class="category">
+    <h2>STATISTICS</h2>
+    <div style="padding: 15px; font-size: 0.9rem;">
+      <p>Total posts <strong id="stats-posts">0</strong> • Total topics <strong id="stats-topics">0</strong> • Total members <strong id="stats-members">0</strong> • Our newest member <strong id="stats-newest">N/A</strong></p>
+    </div>
+  </div>
+
+</section>
+
+    </section>
+
+    <!-- 🧱 Threads list section -->
+    <section id="threads" class="forum-topics" style="display:none;">
+      <h2 id="threads-title"></h2>
+      <ul id="threads-list"></ul>
+      <button id="back-to-categories">← Back to Categories</button>
+    </section>
+
+    <!-- 🧱 Thread view section -->
+    <section id="thread-view" class="forum-topics" style="display:none;">
+      <h2 id="thread-title"></h2>
+      <div id="thread-content"></div>
+      <button id="back-to-threads">← Back to Threads</button>
+    </section>
+  </main>
+
+  <footer>
+    <div style="text-align: center; padding: 20px; background: var(--blue-dark); color: var(--blue-lighter); border-top: 1px solid var(--blue);">
+      <p style="margin: 5px 0; font-size: 0.9rem;">
+        Powered by <a href="https://www.phpbb.com/" style="color: var(--blue-accent); text-decoration: none;">phpBB</a>® Forum Software © phpBB Limited
+      </p>
+      <p style="margin: 5px 0; font-size: 0.9rem;">
+        Copyright © 2025 <a href="#" style="color: var(--blue-accent); text-decoration: none;">Depression Understood</a>
+      </p>
+      <p style="margin: 15px 0 5px 0; font-size: 0.85rem; opacity: 0.8;">
+        © 2025 DU Forums
+      </p>
+    </div>
+  </footer>
+  <!-- phpBB placeholders required by legacy phpBB scripts -->
+  <div id="darkenwrapper" style="display:none;">
+    <div id="phpbb_alert" class="phpbb_alert" style="display:none;"></div>
+    <div id="phpbb_confirm" class="phpbb_confirm" style="display:none;"></div>
+  </div>
+  <div id="color_palette_placeholder" style="display:none;"></div>
+  <script>
+    window.BACKEND_URL = 'http://localhost:4000';
+    window.DU = window.DU || {};
+    window.DU.subcategoryTitles = {
+      'overview': 'Depression Forums - An Overview',
+      'introductions': 'New Member Introductions',
+      'story': 'Your Story',
+      'living': 'Living with Depression'
+    };
+  </script>
+
+  <!-- Core libraries -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+  
+  <!-- App initialization -->
+  <script src="scripts/forum-ui.js"></script>
+  <script src="src/auth.js"></script>
+  <script src="scripts/auth-ui.js"></script>
+  <script src="scripts/post-management.js"></script>
+  <script src="scripts/notifications.js"></script>
+
+  
+
+  <script>
+    $(document).ready(function() {
+      // Initialize forum UI
+      if (window.DU && window.DU.forum) {
+        window.DU.forum.initialize();
+      }
+
+      // Show/hide Depression Chat Rooms category based on user role
+      function showChatRoomsIfPrivileged() {
+        const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+        const role = (user && user.role ? String(user.role) : 'user').toLowerCase();
+        const isPrivileged = role === 'admin' || role === 'mod' || role === 'moderator';
+        const chatCat = document.getElementById('chat-rooms-category');
+        if (chatCat) chatCat.style.display = isPrivileged ? '' : 'none';
+      }
+      showChatRoomsIfPrivileged();
+
+      // Setup subcategory navigation
+      $('.subcategory').on('click', function() {
+        const category = $(this).data('category');
+        // Block navigation to chat rooms for non-privileged users
+        if (["chat-overview","chat-docs","chat-ops","chat-ra-reports"].includes(category)) {
+          const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+          const role = (user && user.role ? String(user.role) : 'user').toLowerCase();
+          const isPrivileged = role === 'admin' || role === 'mod' || role === 'moderator';
+          if (!isPrivileged) {
+            alert('This category is only accessible to admins and moderators.');
+            return;
+          }
+        }
+        window.location.href = `threads/subcategory.html?id=${category}`;
+      });
+
+      // Initialize auth UI
+      // Initialize auth UI via DOMContentLoaded to ensure DOM is available
+      (function() {
+        function runInitAuthUI() {
+          if (typeof initializeAuthUI === 'function') {
+            initializeAuthUI();
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', runInitAuthUI);
+        } else {
+          // DOM already ready — run immediately
+          runInitAuthUI();
+        }
+      })();
+    });
+  </script>
+</body>
+</html>

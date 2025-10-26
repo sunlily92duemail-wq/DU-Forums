@@ -1,0 +1,834 @@
+/* Search highlight style for subcategory page */
+.search-highlight {
+  background: #fffbe6 !important;
+  color: #1e293b !important;
+  box-shadow: 0 0 0 2px #ffd700;
+  border-radius: 6px;
+}
+/* Search highlight style for forums page */
+.search-highlight {
+  background: #fffbe6 !important;
+  color: #1e293b !important;
+  box-shadow: 0 0 0 2px #ffd700;
+  border-radius: 6px;
+}
+/* ===== Blue Theme Styles ===== */
+
+/* Root color variables for easy tweaking */
+:root {
+  --blue-darkest: #0a192f;
+  --blue-dark: #112240;
+  --blue: #1e3a8a;
+  --blue-light: #3b82f6;
+  --blue-lighter: #93c5fd;
+  --blue-accent: #38bdf8;
+  --white: #f9fafb;
+  --gray-light: #e5e7eb;
+  --text-light: #e0f2fe;
+  --text-dark: #1e293b;
+  --surface: rgba(14, 25, 48, 0.9);
+  --surface-muted: rgba(20, 36, 68, 0.85);
+  --text-on-surface: #e6eefc;
+}
+
+/* General body styles */
+body {
+  background: var(--white);
+  color: var(--text-light);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Ensure all containers fit within viewport */
+* {
+  box-sizing: border-box;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  color: var(--blue-lighter);
+  font-weight: 600;
+}
+
+/* Links */
+a {
+  color: var(--blue-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--blue-light);
+}
+
+/* Buttons */
+button {
+  background-color: var(--blue-light);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: var(--blue-accent);
+  transform: translateY(-1px);
+}
+
+/* Containers / Cards */
+.container, .card {
+  background-color: var(--blue-dark);
+  color: var(--text-light);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 50, 0.2);
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+/* Inputs */
+input, textarea, select {
+  background-color: var(--blue);
+  color: var(--white);
+  border: 1px solid var(--blue-light);
+  border-radius: 8px;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--blue-accent);
+  box-shadow: 0 0 6px var(--blue-accent);
+}
+
+/* Footer */
+footer {
+  background-color: var(--blue-dark);
+  color: var(--blue-lighter);
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--blue);
+}
+
+#thread-view {
+  background: white;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(12, 30, 50, 0.06);
+  max-width: 900px;
+  margin: 24px auto;
+}
+
+#thread-list li {
+  background: #e8f3ff;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+  transition: transform 0.1s ease;
+}
+
+#thread-list li:hover {
+  transform: translateY(-2px);
+  background: #d4ebff;
+}
+
+#back-to-index {
+  margin-top: 16px;
+  background-color: #4dafff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#threads li,
+.thread {
+  background: #e8f3ff;
+  border: 1px solid #cfe6ff;
+  padding: 10px 10px 10px 30px;  /* Added left padding for indicator */
+  margin: 8px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  position: relative;  /* For the read/unread indicator */
+}
+
+/* Read/unread indicator */
+.thread::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #4CAF50;  /* Unread - green dot */
+  transition: all 0.2s ease;
+}
+
+.thread.read::before {
+  background-color: #90a4ae;  /* Read - grey dot */
+}
+
+#threads li:hover {
+  background-color: #d4ebff;
+  transform: translateY(-2px);
+}
+
+#thread-content {
+  background: #f9fcff;
+  border: 1px solid #cfe6ff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.reply {
+  background: #e4f3ff;
+  margin: 8px 0;
+  padding: 8px;
+  border-left: 4px solid #4dafff;
+  border-radius: 4px;
+}
+header {
+  text-align: center;
+}
+h2 {
+  text-align: center;
+  margin-top: 20px; /* optional: space below the header */
+}
+
+main {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  min-height: 100vh;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.forum-topics {
+  max-width: 1400px;
+  width: 95%;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f0f8ff; /* very light blue background */
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.category {
+  background: #ffffff;
+  border: 1px solid #d0e7ff;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 8px rgba(0, 64, 128, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.category h2 {
+  text-align: center;
+  color: #0059b3;
+  margin-bottom: 10px;
+}
+
+.category ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.subcategory {
+  background: #cce6ff;
+  color: #003366;
+  border: 1px solid #80bfff;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: bold;
+}
+
+.subcategory:hover {
+  background: #80bfff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+header {
+  background-image: url("https://bh.depression-understood.org/xyz/DU15/images/header/img9.jpg");
+  background-size: cover;         /* makes the image fill the header area */
+  background-position: center;    /* centers the image */
+  background-repeat: no-repeat;   /* prevents tiling */
+  height: 300px;                  /* adjust height as you like */
+  display: flex;                  /* centers text */
+  justify-content: center;        /* centers horizontally */
+  align-items: center;            /* centers vertically */
+  text-align: center;
+  color: rgb(97, 97, 97);                   /* text color */
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.6); /* make text readable */
+  border-bottom: 3px solid #0059b3; /* optional: accent line */
+}
+
+header {
+  background: rgba(0, 0, 64, 0.4);
+  color: rgb(161, 159, 159);
+  text-align: center;
+  padding: 50px 0;
+  border-bottom: 3px solid #0059b3;
+}
+
+/* HEADER BACKGROUND IMAGE */
+header {
+  background-image: url("https://bh.depression-understood.org/xyz/DU15/images/header/img9.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 300px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  width: 100%;
+}
+
+/* SEMI-TRANSPARENT BLUE OVERLAY */
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 64, 0.3);
+  z-index: 1;
+}
+
+/* HEADER CONTENT (TEXT + NAV) ABOVE OVERLAY */
+.header-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* TITLE STYLE */
+header h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* NAVIGATION BAR STYLE */
+header nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+header nav ul li a {
+  color: #e0f2ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+/* HOVER EFFECT */
+header nav ul li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Base body background image */
+body {
+  position: relative;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  background-size: cover;       /* make it fill the page */
+  background-position: center;  /* center the image */
+  background-repeat: no-repeat; /* avoid tiling */
+  min-height: 100vh;            /* full height */
+}
+
+/* The semi-transparent blue overlay covering the whole page */
+body::before {
+  content: "";
+  position: fixed;        /* fixed so it stays as you scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 64, 0.55); /* slightly stronger overlay to reduce brightness */
+  z-index: 0;              /* stay behind content */
+}
+
+/* Make sure content sits above the overlay */
+body * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional: make text boxes readable */
+main, .forum-topics, header {
+  background: var(--surface);
+  color: var(--text-on-surface);
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 1400px;
+  width: 95%;
+  margin: 20px auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #7EA5CA;
+  color: #0a192f;
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background-image: url("https://bh.depression-understood.org/xyz/DU15/images/header/img9.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 300px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 64, 0.35);
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* NAVIGATION */
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+}
+
+header nav ul li a {
+  color: #e0f2ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+header nav ul li a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* MAIN FORUM SECTIONS */
+.forum-topics {
+  max-width: 1400px;
+  width: 95%;
+  margin: 40px auto;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--text-on-surface);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 64, 128, 0.2);
+  box-sizing: border-box;
+}
+
+.forum-topics h2 {
+  text-align: center;
+  color: var(--blue-lighter);
+  margin-bottom: 20px;
+}
+
+.category {
+  background: var(--surface-muted);
+  color: var(--text-on-surface);
+  border: 1px solid #2a4b8a;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.category h3 {
+  text-align: center;
+  color: var(--blue-lighter);
+  margin-bottom: 10px;
+}
+
+.category ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+}
+
+.subcategory {
+  background: #284b8d;
+  color: #f1f5f9;
+  border: 1px solid #3a64b0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: bold;
+}
+
+.subcategory:hover {
+  background: #3a64b0;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  background: #007bff;
+  color: white;
+  padding: 15px 10px;
+  font-size: 0.9rem;
+  margin-top: 40px;
+  width: 100%;
+}
+
+/* -------------- RESPONSIVE DESIGN -------------- */
+
+/* Tablets */
+@media (max-width: 992px) {
+  header {
+    height: 250px;
+  }
+  header h1 {
+    font-size: 1.8rem;
+  }
+  .forum-topics {
+    margin: 30px 15px;
+    width: calc(100% - 30px);
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 768px) {
+  header {
+    height: 200px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .forum-topics {
+    margin: 20px 10px;
+    padding: 15px;
+    width: calc(100% - 20px);
+  }
+  .category {
+    padding: 12px;
+    width: 100%;
+  }
+  main {
+    padding: 10px;
+  }
+}
+
+/* Large screens - maximize width */
+@media (min-width: 1600px) {
+  .forum-topics {
+    max-width: 1600px;
+    width: 95%;
+  }
+  main, header {
+    max-width: 1600px;
+    width: 95%;
+  }
+}
+
+/* Auth Styles */
+.auth-buttons {
+  margin-top: 20px;
+}
+
+.auth-buttons button {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.auth-buttons button:hover {
+  background-color: #357abd;
+}
+
+#logout-btn {
+  background-color: #e74c3c;
+}
+
+#logout-btn:hover {
+  background-color: #c0392b;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+}
+
+.close:hover {
+  color: #000;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #4a90e2;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+/* Ensure invalid form controls are visible and focusable */
+input:invalid,
+textarea:invalid,
+select:invalid {
+  border-color: #e74c3c;
+  /* Do NOT use display:none or visibility:hidden on invalid controls */
+}
+
+input:invalid:focus,
+textarea:invalid:focus,
+select:invalid:focus {
+  border-color: #e74c3c;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+/* Visual indicator for required fields */
+input:required,
+textarea:required,
+select:required {
+  border-left: 3px solid #4a90e2;
+}
+
+input:required:invalid,
+textarea:required:invalid,
+select:required:invalid {
+  border-left: 3px solid #e74c3c;
+}
+
+.error {
+  color: #e74c3c;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.password-requirements {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+/* Mobile Devices */
+@media (max-width: 640px) {
+  header {
+    height: 220px;
+    background-position: center top;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  header nav ul li a {
+    display: inline-block;
+    font-size: 0.95rem;
+  }
+
+  .forum-topics {
+    margin: 20px 10px;
+    padding: 15px;
+  }
+
+  .subcategory {
+    flex: 1 1 100%;
+    text-align: center;
+    padding: 12px;
+  }
+
+  footer {
+    font-size: 0.85rem;
+    padding: 10px;
+  }
+  
+  .modal-content {
+    margin: 10% auto;
+    width: 95%;
+  }
+}
+
+/* ===== phpBB placeholder styles ===== */
+#darkenwrapper {
+  display: none; /* shown by script when needed */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+#darkenwrapper.show {
+  display: flex;
+}
+
+.phpbb_alert,
+.phpbb_confirm {
+  background: #ffffff;
+  color: #0a192f;
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 92%;
+  width: 480px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.phpbb_alert h3,
+.phpbb_confirm h3 {
+  margin-top: 0;
+}
+
+.phpbb_alert .close-btn,
+.phpbb_confirm .close-btn {
+  float: right;
+  cursor: pointer;
+  color: #666;
+}
+
+#color_palette_placeholder { display: none; }
+
+#page-footer {
+  display: block;
+  background: var(--blue-dark);
+  color: var(--blue-lighter);
+  padding: 10px 12px;
+  text-align: center;
+  border-top: 1px solid var(--blue);
+  margin-top: 20px;
+}

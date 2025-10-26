@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Subcategory - DU Forums</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../styles/subcategory.css">
+    <!-- Use TinyMCE v6 CDN for modern, compliant editor -->
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/tinymce.min.js" referrerpolicy="origin" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Depression Understood Forum</h1>
+            <div class="auth-buttons" id="auth-buttons">
+                <button id="show-login">Login</button>
+                <button id="show-register">Register</button>
+                <div id="user-info" style="display: none">
+                    Welcome, <span id="username-display"></span>!
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb">
+                <div style="text-align:center;width:100%;">
+                    <a href="../index.html">Forum Home</a> &gt;
+                    <span id="current-page">Subcategory</span>
+                </div>
+    </nav>
+
+    <main id="posts-container">
+        <section class="subcategory-header">
+                        <div class="header-left">
+                                <h2 id="subcategory-title">Loading...</h2>
+                                <div style="max-width:600px;margin:18px 0 12px 0;display:flex;gap:8px;align-items:center;">
+                                                        <form id="subcategory-search-bar" style="flex:1;display:flex;gap:8px;align-items:center;">
+                                                            <input type="text" id="subcategory-search-input" placeholder="Search posts..." style="flex:1;padding:8px 12px;border-radius:6px;border:1px solid #3b82f6;">
+                                                            <button type="submit" style="padding:8px 18px;">Search</button>
+                                                        </form>
+                                                        <div style="flex:0 0 auto; margin-left:auto;">
+                                                            <button id="new-post-btn" class="new-post-button" style="padding:8px 18px;">Create New Post</button>
+                                                        </div>
+                                </div>
+                                <button id="back-to-forum" class="back-button">← Back to Forum</button>
+                        </div>
+        </section>
+
+        <section id="posts-list" class="posts-list">
+            <!-- Posts will be dynamically inserted here -->
+        </section>
+        
+        <div id="pagination-controls" style="text-align:center;margin:20px 0;">
+            <!-- Pagination controls will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- New Post Modal -->
+    <div id="new-post-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Post</h2>
+            <form id="new-post-form" novalidate>
+                <div class="form-group">
+                    <label for="post-title">Title</label>
+                    <input type="text" id="post-title" name="post-title" required minlength="5" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="post-content">Content</label>
+                    <textarea id="post-content" name="post-content" minlength="20" rows="6"></textarea>
+                </div>
+                <p class="error" id="post-error"></p>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Post</button>
+                    <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div id="post-detail-modal" class="modal">
+        <div class="modal-content post-detail">
+            <div class="modal-header">
+                <h2 id="detail-title"></h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="post-meta">
+                Posted by <span id="detail-author"></span> on <span id="detail-date"></span>
+            </div>
+            <div id="detail-content" class="post-content"></div>
+            <div class="post-actions">
+                <button id="edit-post-btn" class="action-btn edit">Edit</button>
+                <button id="delete-post-btn" class="action-btn delete">Delete</button>
+                <button id="report-post-btn" class="action-btn report">Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Post Modal -->
+    <div id="edit-post-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Post</h2>
+            <form id="edit-post-form" novalidate>
+                <div class="form-group">
+                    <label for="edit-title">Title</label>
+                    <input type="text" id="edit-title" name="edit-title" required minlength="5" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="edit-content">Content</label>
+                    <textarea id="edit-content" name="edit-content" minlength="20" rows="6"></textarea>
+                </div>
+                <p class="error" id="edit-error"></p>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Save Changes</button>
+                    <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Report Post Modal -->
+    <div id="report-post-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Report Post</h2>
+            <form id="report-post-form">
+                <div class="form-group">
+                    <label for="report-reason">Reason for Report</label>
+                    <select id="report-reason" name="report-reason" required>
+                        <option value="">Select a reason...</option>
+                        <option value="inappropriate">Inappropriate Content</option>
+                        <option value="spam">Spam</option>
+                        <option value="harassment">Harassment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="report-details">Additional Details</label>
+                    <textarea id="report-details" name="report-details" rows="4"></textarea>
+                </div>
+                <input type="hidden" id="report-post-id" />
+                <p class="error" id="report-error"></p>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Submit Report</button>
+                    <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="login-password" required>
+                </div>
+                <p class="error" id="login-error"></p>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" name="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="register-password" required>
+                    <small>Must be at least 8 characters with numbers and special characters.</small>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" name="register-confirm" required>
+                </div>
+                <p class="error" id="register-error"></p>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div style="text-align: center; padding: 20px; background: var(--blue-dark); color: var(--blue-lighter); border-top: 1px solid var(--blue);">
+            <p style="margin: 5px 0; font-size: 0.9rem;">
+                Powered by <a href="https://www.phpbb.com/" style="color: var(--blue-accent); text-decoration: none;">phpBB</a>® Forum Software © phpBB Limited
+            </p>
+            <p style="margin: 5px 0; font-size: 0.9rem;">
+                Copyright © 2025 <a href="#" style="color: var(--blue-accent); text-decoration: none;">Depression Understood</a>
+            </p>
+            <p style="margin: 15px 0 5px 0; font-size: 0.85rem; opacity: 0.8;">
+                © 2025 DU Forums
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Global configuration
+        window.BACKEND_URL = 'http://localhost:4000';
+        window.DU = window.DU || {};
+        window.DU.subcategoryTitles = {
+            'overview': 'Depression Forums - An Overview',
+            'introductions': 'New Member Introductions',
+            'story': 'Your Story',
+            'living': 'Living with Depression',
+            'chat-overview': 'Overview and Etiquette Guide',
+            'chat-docs': 'Documentation, Future Insights and Considerations for Depression Understood',
+            'chat-ops': "Ops' Discussion",
+            'chat-ra-reports': 'RA Reports'
+        };
+    </script>
+
+    <!-- Core libraries - load these first -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    
+    <!-- App initialization -->
+    <script src="../scripts/forum-ui.js"></script>
+    <script src="../src/auth.js"></script>
+    <script src="../scripts/auth-ui.js"></script>
+    <script src="../scripts/post-management.js"></script>
+    
+    <!-- Post features - load after core -->
+    <script src="../scripts/post-interactions.js"></script>
+    <script src="../scripts/editor-init.js"></script>
+    <script src="../scripts/messages.js"></script>
+    <script src="../scripts/notifications.js"></script>
+    <script src="../scripts/subcategory.js"></script>
+
+        <script>
+            document.getElementById('subcategory-search-bar').addEventListener('submit', function(e) {
+                e.preventDefault();
+                var query = document.getElementById('subcategory-search-input').value.trim().toLowerCase();
+                if (!query) return;
+                // Remove previous highlights
+                document.querySelectorAll('.search-highlight').forEach(function(el){
+                    el.classList.remove('search-highlight');
+                });
+                // Find and highlight
+                document.querySelectorAll('.post-item, .post-title, .post-content').forEach(function(el){
+                    if (el.textContent.toLowerCase().includes(query)) {
+                        el.classList.add('search-highlight');
+                    }
+                });
+            });
+        </script>
+
+    <script>
+        // Initialize page elements once DOM is ready
+        $(document).ready(function() {
+            if (!window.jQuery) {
+                console.error('jQuery failed to load - check network connection');
+                return;
+            }
+
+            // Show loading state
+            $('#subcategory-title').text('Loading...');
+            
+            // Initialize auth UI via DOMContentLoaded to ensure DOM is available
+            (function() {
+                function runInitAuthUI() {
+                    if (typeof initializeAuthUI === 'function') {
+                        initializeAuthUI();
+                    }
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', runInitAuthUI);
+                } else {
+                    // DOM already ready — run immediately
+                    runInitAuthUI();
+                }
+            })();
+            
+            // Initialize editor
+            if (typeof initializeEditor === 'function') {
+                initializeEditor();
+            }
+            
+            // Then initialize post features
+            if (typeof initializeSubcategoryPage === 'function') {
+                initializeSubcategoryPage();
+            }
+        });
+    </script>
+</body>
+</html>

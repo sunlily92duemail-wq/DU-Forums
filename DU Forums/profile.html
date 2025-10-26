@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - DU Forums</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .profile-container { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; }
+    .muted { color: #666; font-size: 12px; }
+    .posts { margin-top: 16px; }
+    .post-item { padding: 10px 0; border-bottom: 1px solid #eee; }
+    .post-item a { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Member Profile</h1>
+      <div class="auth-buttons" id="auth-buttons">
+        <button id="show-login">Login</button>
+        <button id="show-register">Register</button>
+        <div id="user-info" style="display: none">
+          Welcome, <span id="username-display"></span>!
+          <button id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb">
+    <div style="text-align:center;width:100%;">
+      <a href="index.html">Forum Home</a> &gt; <a href="members.html">Members</a> &gt; <span id="crumb-username">Profile</span>
+    </div>
+  </nav>
+
+  <main class="profile-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h2 id="profile-username">Loading...</h2>
+      <button id="message-user-btn" style="display:none;">Message</button>
+    </div>
+    <p class="muted">Joined <span id="profile-joined">—</span></p>
+    <div id="profile-details" style="margin-top:10px;">
+      <p id="profile-bio"></p>
+      <p class="muted" id="profile-location"></p>
+    </div>
+
+    <section class="posts">
+      <h3>Recent Posts</h3>
+      <div id="posts-list">
+        <p>Loading posts...</p>
+      </div>
+    </section>
+
+    <section id="edit-profile-section" style="display:none; margin-top:16px;">
+      <h3>Edit Profile</h3>
+      <form id="edit-profile-form">
+        <div class="form-group">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="4" maxlength="1000" placeholder="Tell others about yourself..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" maxlength="120" />
+        </div>
+        <div class="form-actions">
+          <button type="submit">Save</button>
+        </div>
+        <p class="error" id="profile-error"></p>
+        <p class="success" id="profile-success" style="color:#1b5e20;"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">© 2025 DU Forums</p>
+  </footer>
+
+  <script>
+    window.BACKEND_URL = 'http://localhost:4000';
+  </script>
+  <script src="../code.jquery.com/jquery03.6.0.min.js"></script>
+  <script src="src/auth.js"></script>
+  <script src="scripts/messages.js"></script>
+  <script src="scripts/notifications.js"></script>
+  <script src="scripts/auth-ui.js"></script>
+  <script>
+    (function(){
+      const btn = document.getElementById('message-user-btn');
+      const nameEl = document.getElementById('profile-username');
+      // Observe username changes to enable the button when loaded
+      const obs = new MutationObserver(() => {
+        const username = (nameEl && nameEl.textContent || '').trim();
+        if (username && username.toLowerCase() !== 'loading...') {
+          btn.style.display = 'inline-block';
+          btn.onclick = function(e){ e.preventDefault(); if (window.DU && window.DU.messages) { window.DU.messages.openCompose(username); } };
+          obs.disconnect();
+        }
+      });
+      if (nameEl) obs.observe(nameEl, { childList: true, characterData: true, subtree: true });
+    })();
+  </script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get('id');
+
+    function formatDate(date) {
+      return new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    async function loadProfile() {
+      const res = await fetch(`${window.BACKEND_URL}/api/users/${userId}`);
+      if (!res.ok) throw new Error('Failed to load profile');
+      const data = await res.json();
+      document.getElementById('profile-username').textContent = data.user.username;
+      document.getElementById('crumb-username').textContent = data.user.username;
+      document.getElementById('profile-joined').textContent = formatDate(data.user.createdAt);
+      const p = data.user.profile || {};
+      document.getElementById('profile-bio').textContent = p.bio || '';
+      document.getElementById('profile-location').textContent = p.location ? `Location: ${p.location}` : '';
+      // If viewing own profile, show edit form with prefill
+      const currentUser = (function(){ try { return JSON.parse(localStorage.getItem('du_user')||'null'); } catch { return null; } })();
+      if (currentUser && ((currentUser.id && currentUser.id === userId) || (currentUser.username && currentUser.username === data.user.username))) {
+        document.getElementById('edit-profile-section').style.display = 'block';
+        document.getElementById('bio').value = p.bio || '';
+        document.getElementById('location').value = p.location || '';
+      }
+    }
+
+    async function loadPosts() {
+      const res = await fetch(`${window.BACKEND_URL}/api/users/${userId}/posts`);
+      const wrap = document.getElementById('posts-list');
+      if (!res.ok) { wrap.innerHTML = '<p>Failed to load posts.</p>'; return; }
+      const data = await res.json();
+      if (!data.posts || data.posts.length === 0) { wrap.innerHTML = '<p>No posts yet.</p>'; return; }
+      wrap.innerHTML = '';
+      data.posts.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'post-item';
+        div.innerHTML = `<a href="threads/subcategory.html?id=${encodeURIComponent(p.subcategory || '')}" title="Open category">${p.title}</a>
+          <div class="muted">${formatDate(p.createdAt)}</div>`;
+        wrap.appendChild(div);
+      });
+    }
+
+    (function init() {
+      if (!userId) { alert('No user specified'); return; }
+      function runInitAuthUI(){ if (typeof initializeAuthUI === 'function') initializeAuthUI(); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runInitAuthUI); else runInitAuthUI();
+      loadProfile().catch(e => console.error(e));
+      loadPosts().catch(e => console.error(e));
+    })();
+
+    // Save profile handler
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('edit-profile-form');
+      if (!form) return;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const token = localStorage.getItem('du_token');
+        const errEl = document.getElementById('profile-error');
+        const okEl = document.getElementById('profile-success');
+        errEl.textContent = ''; okEl.textContent = '';
+        const payload = {
+          bio: document.getElementById('bio').value.trim(),
+          location: document.getElementById('location').value.trim()
+        };
+        try {
+          const res = await fetch(`${window.BACKEND_URL}/api/users/me/profile`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(()=>({}));
+            throw new Error(err.error || 'Failed to save profile');
+          }
+          okEl.textContent = 'Profile updated';
+          // refresh displayed profile info
+          loadProfile().catch(()=>{});
+        } catch (err) {
+          errEl.textContent = err.message;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

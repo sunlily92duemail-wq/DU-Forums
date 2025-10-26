@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs - DU Forums</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Simple accordion styles that fit existing theme */
+    .faq-section { max-width: 980px; margin: 24px auto; }
+    .faq-group { background: var(--surface); color: var(--text-on-surface); border-radius: 10px; padding: 16px; margin: 16px 0; box-shadow: 0 4px 15px rgba(0, 64, 128, 0.2); }
+    .faq-group h2 { margin: 0 0 8px; text-align: left; }
+    .faq-item { border: 1px solid #2a4b8a; border-radius: 8px; background: var(--surface-muted); margin: 10px 0; overflow: hidden; }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; padding: 12px 14px; background: #284b8d; color: #f1f5f9; border: none; cursor: pointer; font-weight: 600; }
+    .faq-q:hover { background: #3a64b0; }
+    .faq-a { display: none; padding: 12px 14px; background: rgba(20,36,68,0.85); color: var(--text-on-surface); }
+    .faq-a p { margin: 0.4rem 0; }
+    .faq-q .chev { transition: transform 0.2s ease; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .chev { transform: rotate(90deg); }
+    .faq-cta { text-align: center; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Frequently Asked Questions</h1>
+      <div class="auth-buttons" id="auth-buttons">
+        <button id="show-login">Login</button>
+        <button id="show-register">Register</button>
+        <div id="user-info" style="display: none">
+          Welcome, <span id="username-display"></span>!
+          <button id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="forum-topics faq-section">
+      <p style="margin-top: 6px;">This page explains how accounts, posting, and moderation work on DU Forums. It also points you to help if you need it. If you're new, we recommend reading this first.</p>
+      <div class="faq-cta"><a href="index.html"><button>Enter Forums</button></a></div>
+    </section>
+
+    <section class="faq-group">
+      <h2>Registration & Accounts</h2>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>How do I register?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Use the Register button at the top of the page, choose a unique username and a strong password, then submit the form. You can log in immediately after registering.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>What if I forget my password?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Right now, password reset is manual. If you lose access, create a new account and contact a moderator in the forums for help merging or restoring access where possible.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Can I have more than one account?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>No. Multiple accounts undermine trust and can be removed. Please use a single account.</p></div>
+      </div>
+    </section>
+
+    <section class="faq-group">
+      <h2>Posting & Moderation</h2>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>What are the community rules?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Be kind and respectful. No harassment, hate speech, explicit content, or spam. Do not glorify or encourage self‑harm. Posts breaking these rules may be removed.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Why was my post removed or edited?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Moderators ensure the forums remain safe and supportive. If a post violates the rules or needs sensitive adjustments, it may be edited or removed with discretion.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Can I report a concern?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Yes. Reply to a moderator in a relevant thread or start a new topic in the Feedback section describing the issue. Provide links or context if you can.</p></div>
+      </div>
+    </section>
+
+    <section class="faq-group">
+      <h2>Privacy & Safety</h2>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>What personal information should I share?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Share only what you’re comfortable sharing publicly. Avoid posting personal contact details or information that could identify you offline.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>I’m in immediate crisis—what should I do?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>If you’re in immediate danger, contact local emergency services. You can also find resources on our <a href="https://bh.depression-understood.org/xyz/DU15/crisishelp.html" target="_blank" rel="noopener">Crisis Helplines</a> page.</p></div>
+      </div>
+    </section>
+
+    <section class="faq-group">
+      <h2>Using the Forums</h2>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>How do I start a new topic?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Open a category that matches your subject and use the new topic option. Give your post a short, clear title and write your message. You can edit your post after submitting.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>How do read/unread indicators work?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Threads you’ve viewed are marked as read locally in your browser. New or updated threads appear with an unread indicator until you open them.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Where can I give feedback?</span><span class="chev">▶</span></button>
+        <div class="faq-a"><p>Visit the Feedback and Suggestions category to share ideas, report issues, or request features.</p></div>
+      </div>
+      <div class="faq-cta"><a href="index.html"><button>Enter Forums</button></a></div>
+    </section>
+  </main>
+
+  <!-- Auth Modals -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="login-username" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="login-password" required minlength="8">
+        </div>
+        <button type="submit">Login</button>
+        <p class="error" id="login-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="register-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Register</h2>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" name="register-username" required minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="register-password" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label for="register-password-confirm">Confirm Password</label>
+          <input type="password" id="register-password-confirm" name="register-password-confirm" required minlength="8">
+        </div>
+        <button type="submit">Register</button>
+        <p class="error" id="register-error"></p>
+        <p class="password-requirements">
+          Password must be at least 8 characters long and contain:<br>
+          - At least one number<br>
+          - At least one letter<br>
+          - At least one special character
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 DU Forums</p>
+  </footer>
+
+  <script>
+    // Simple accordion behavior
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.faq-q');
+      if (!btn) return;
+      const item = btn.closest('.faq-item');
+      const open = item.classList.contains('open');
+      item.classList.toggle('open', !open);
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  </script>
+  <script src="src/auth.js"></script>
+  <script src="scripts/messages.js"></script>
+  <script src="scripts/notifications.js"></script>
+  <script src="scripts/auth-ui.js"></script>
+  <script>
+    (function() {
+      function runInitAuthUI() {
+        if (typeof initializeAuthUI === 'function') {
+          initializeAuthUI();
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runInitAuthUI);
+      } else {
+        runInitAuthUI();
+      }
+    })();
+  </script>
+</body>
+</html>
